@@ -1,0 +1,8 @@
+language: "en"
+reviews:
+  profile: "assertive"
+  collapse_deleted_files: true
+  path_filters:
+    - "!dist/**"
+    - "!node_modules/**"
+    - "src/**"

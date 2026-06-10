@@ -1,0 +1,81 @@
+{
+  "servers": {
+    "better-auth": {
+      "type": "http",
+      "url": "https://mcp.chonkie.ai/better-auth/better-auth-builder/mcp"
+    },
+    "shadcn": {
+      "type": "stdio",
+      "command": "npx",
+      "args": ["shadcn@latest", "mcp"]
+    },
+    "shadcn-ui": {
+      "type": "stdio",
+      "command": "npx",
+      "args": ["@jpisnice/shadcn-ui-mcp-server"]
+    },
+    "better-t-stack": {
+      "type": "stdio",
+      "command": "bunx",
+      "args": ["create-better-t-stack@latest", "mcp"]
+    },
+    "context7": {
+      "type": "stdio",
+      "command": "npx",
+      "args": ["-y", "@upstash/context7-mcp"]
+    },
+    "prisma-postgres": {
+      "type": "http",
+      "url": "https://mcp.prisma.io/mcp"
+    },
+    "prisma-local": {
+      "type": "stdio",
+      "command": "npx",
+      "args": ["-y", "prisma", "mcp"]
+    },
+    "browser": {
+      "type": "stdio",
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-chrome-devtools"],
+      "env": {
+        "chrome_url": "{input:browser_url}",
+        "headless": "{input:headless}",
+        "chrome_executable_path": "{input:chrome_executable_path}",
+        "isolated": "{input:isolated}",
+        "chrome_channel": "{input:chrome_channel}"
+      }
+    }
+  },
+  "inputs": [
+    {
+      "id": "browser_url",
+      "type": "promptString",
+      "description": "Connect to running Chrome instance (remote debugging). Example: http://127.0.0.1:9222",
+      "default": ""
+    },
+    {
+      "id": "headless",
+      "type": "promptString",
+      "description": "Run Chrome in headless mode",
+      "default": "false"
+    },
+    {
+      "id": "chrome_executable_path",
+      "type": "promptString",
+      "description": "Custom Chrome/Chromium binary path",
+      "default": ""
+    },
+    {
+      "id": "isolated",
+      "type": "promptString",
+      "description": "Use isolated temporary profile",
+      "default": "false"
+    },
+    {
+      "id": "chrome_channel",
+      "type": "promptString",
+      "description": "Chrome release channel",
+      "default": "stable"
+    }
+  ]
+}

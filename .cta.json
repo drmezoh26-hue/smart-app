@@ -1,0 +1,39 @@
+{
+  "projectName": "smart-app",
+  "mode": "file-router",
+  "typescript": true,
+  "packageManager": "bun",
+  "includeExamples": false,
+  "tailwind": true,
+  "addOnOptions": {
+    "prisma": {
+      "database": "postgres"
+    }
+  },
+  "envVarValues": {
+    "VITE_POWERSYNC_URL": "http://localhost:8000",
+    "VITE_POWERSYNC_TOKEN": "dev-token-do-not-use-in-production"
+  },
+  "git": true,
+  "install": true,
+  "routerOnly": false,
+  "version": 1,
+  "framework": "react",
+  "chosenAddOns": [
+    "biome",
+    "nitro",
+    "sentry",
+    "prisma",
+    "ai",
+    "powersync",
+    "compiler",
+    "paraglide",
+    "shadcn",
+    "t3env",
+    "table",
+    "better-auth",
+    "store",
+    "tanstack-query",
+    "form"
+  ]
+}
